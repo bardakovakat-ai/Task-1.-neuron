@@ -1,9 +1,7 @@
-//Крок 1. Нейрон з фіксованими значеннями
 #include<iostream>
 using namespace std;
-
-int main() {
-
+//Крок 1. Нейрон з фіксованими значеннями
+void task1FixedNeuron() {
 	// Вхідні значення нейрона
 	double x1 = 1;
 	double x2 = 0;
@@ -23,15 +21,10 @@ int main() {
 	// Вивід суми z та результату y
 	cout << "z = " << z << endl;
 	cout << "y = " << y << endl;
-	return 0;
 }
 
 // Крок 2. Введення входів з клавіатури
-#include<iostream>
-using namespace std;
-
-int main() {
-
+void task2KeyboardInput() {
 	// Змінні для двох входів нейрона
 	double x1, x2;
 	cout << "Enter x1 and x2 in gap: ";
@@ -53,15 +46,10 @@ int main() {
 
 	cout << "z = " << z << endl;
 	cout << "y = " << y << endl;
-	return 0;
 }
 
 // Крок 3. Уся таблиця істинності одразу
-#include<iostream>
-using namespace std;
-
-int main() {
-
+void task3TruthScheme() {
 	// Ваги для входів нейрона
 	double w1 = 0.6;
 	double w2 = 0.4;
@@ -89,15 +77,9 @@ int main() {
 
 		}
 	}
-	return 0;
 }
-
 // Крок 4. Налаштовуємо нейрон на AND і OR
-#include<iostream>
-using namespace std;
-
-int main() {
-
+void step4AndOr() {
 	// Ваги входів однакові
 	double w1 = 1;
 	double w2 = 1;
@@ -126,7 +108,7 @@ int main() {
 	} // Якщо введено інше число, повідомляємо про помилку й завершуємо програму
 	else {
 		cout << "choose between 1 or 2" << endl;
-		return 0;
+		return;
 	}
 	// Значення зсуву, на який вказує bias
 	cout << "b = " << *bias << endl;
@@ -145,14 +127,10 @@ int main() {
 
 		}
 	}
-	return 0;
 }
 
 // Крок 5. Елемент NOT
-#include<iostream>
-using namespace std;
-
-int main() {
+void step5Not() {
 	// Ваги та зсув для операції NOT
 	double w1 = -1;
 	double w2 = 0;
@@ -173,14 +151,12 @@ int main() {
 
 		}
 	}
-	return 0;
 }
 
 // Дослідження 1.1. Межі зсуву
 #include<iostream>
 using namespace std;
-int main() {
-
+void research1_1Limits() {
 	// Ваги входів нейрона
 	double w1 = 1;
 	double w2 = 1;
@@ -234,14 +210,10 @@ int main() {
 		cout << endl;
 
 	}
-	return 0;
 }
 
 // Дослідження 1.2. Інші ваги — інші проміжки
-#include<iostream>
-using namespace std;
-
-int main() {
+void research1_2Weights() {
 	// Масиви з наборами ваг, які перевірятся далі
 	double w1_weights[] = { 1, 2, 0.5, 1 };
 	double w2_weights[] = { 1, 2, 0.5, 3 };
@@ -289,14 +261,10 @@ int main() {
 			}
 		}
 	}
-	return 0;
 }
 
 // Перевірте себе 1
-#include<iostream>
-using namespace std;
-
-int main() {
+void selfCheck_1() {
 	// Ваги
 	int w1 = 1;
 	int w2 = 1;
@@ -314,14 +282,10 @@ int main() {
 	}
 	// Пояснення, чому цей нейрон не відповідає AND
 	cout << "AND must have only one input combination with y = 1. This neuron has three y = 1 cases, therefore it is OR";
-	return 0;
 }
 
 // Перевірте себе 2
-#include <iostream>
-using namespace std;
-
-int main() {
+void selfCheck_2() {
 	cout << "Find w1, w2 and b for NAND: ";
 	double b, w1, w2;
 
@@ -336,7 +300,7 @@ int main() {
 						int y = z >= 0 ? 1 : 0;
 
 						int values = (x1 == 1 && x2 == 1) ? 0 : 1;
-						if (y = values) {
+						if (y == values) {
 							cout << "(" << x1 << "; " << x2 << ")" << ": " << "y = " << y << ". " << "w1 = " << w1 << "; " << "w2 = " << w2 << "b = " << b << endl;
 						}
 					}
@@ -345,6 +309,35 @@ int main() {
 		}
 	}
 	cout << "b =" << b << "; " << "w1 = " << w1 << "; " << "w2 = " << w2 << endl;
+}
+// Виклик усіх частин
+int main() {
+	cout << "Step1" << endl;
+	task1FixedNeuron();
 
+	cout << "Step 2" << endl;
+	task2KeyboardInput();
+
+	cout << "Step 3" << endl;
+	task3TruthScheme();
+
+	cout << "Step 4" << endl;
+	step4AndOr();
+
+	cout << "Step 5" << endl;
+	step5Not();
+
+	cout << "research 1.1" << endl;
+	research1_1Limits();
+
+	cout << "research 1.2" << endl;
+	research1_2Weights();
+
+	cout << "self check 1" << endl;
+	selfCheck_1();
+
+	cout << "Self check 2" << endl;
+	selfCheck_2();
+	
 	return 0;
 }
